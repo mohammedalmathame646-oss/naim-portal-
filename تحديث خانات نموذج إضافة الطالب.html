@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>بوابة نعيم بن مسعود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --royal-green: #006233;
+    --royal-green-dark: #004423;
+    --royal-gold: #C5A059;
+    --royal-gold-light: #E2C78C;
+    --bg-cream: #F6F8F7;
+  }
+
+  * {
+    font-family: 'Cairo', sans-serif;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--bg-cream);
+    color: #111827;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .royal-gradient {
+    background: linear-gradient(135deg, var(--royal-green-dark) 0%, var(--royal-green) 60%, #007c41 100%);
+  }
+
+  .card-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -10px rgba(0, 98, 51, 0.16);
+  }
+
+  .nav-item {
+    transition: all 0.18s ease;
+  }
+
+  .nav-item:hover {
+    transform: translateX(-3px);
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, rgba(197,160,89,0.22) 0%, rgba(0,98,51,0.12) 100%);
+    border-right: 4px solid var(--royal-gold);
+    color: var(--royal-green-dark);
+    font-weight: 700;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.22s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .print-only-header {
+    display: none;
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #ffffff !important; }
+    .print-only-header { display: flex !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- شريط التنبيه الفوري للرسائل والأخطاء -->
+<div id="globalAlertBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[100] max-w-xl w-[92%] bg-white border-2 border-[#C5A059] shadow-2xl rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+  <div class="flex items-center gap-2.5 text-sm font-bold text-gray-800">
+    <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#006233] shrink-0"></span>
+    <span id="globalAlertText"></span>
+  </div>
+  <button type="button" onclick="hideGlobalAlert()" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold">إغلاق</button>
+</div>
+
+<!-- شعار نعيم بن مسعود القابل لإعادة الاستخدام -->
+<template id="naimEmblemTemplate">
+  <div class="flex flex-col items-center select-none">
+    <svg width="92" height="92" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار نعيم بن مسعود">
+      <circle cx="100" cy="100" r="92" stroke="#C5A059" stroke-width="4" fill="#FFFFFF"/>
+      <circle cx="100" cy="100" r="84" stroke="#006233" stroke-width="2.2" fill="none"/>
+      <path d="M100 14 L112 25 L100 36 L88 25 Z" stroke="#C5A059" stroke-width="2.5" fill="#FFFDF7"/>
+      <path d="M100 44 V74" stroke="#006233" stroke-width="4" stroke-linecap="round"/>
+      <path d="M100 48 C86 42, 76 47, 72 56 C82 53, 92 52, 100 52 Z" fill="#C5A059"/>
+      <path d="M100 48 C114 42, 124 47, 128 56 C118 53, 108 52, 100 52 Z" fill="#C5A059"/>
+      <path d="M100 54 C85 52, 75 59, 73 68 C83 62, 92 59, 100 58 Z" fill="#006233"/>
+      <path d="M100 54 C115 52, 125 59, 127 68 C117 62, 108 59, 100 58 Z" fill="#006233"/>
+      <path d="M74 82 L126 62" stroke="#C5A059" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M126 82 L74 62" stroke="#C5A059" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M56 76 H144 V134 C144 156 122 170 100 178 C78 170 56 156 56 134 Z" stroke="#006233" stroke-width="3.5" fill="#FAFBF9"/>
+      <path d="M64 94 C78 90, 91 92, 100 98 C109 92, 122 90, 136 94 V142 C122 138, 109 140, 100 146 C91 140, 78 138, 64 142 Z" stroke="#C5A059" stroke-width="3" fill="#FFFFFF"/>
+      <path d="M100 98 V146" stroke="#006233" stroke-width="3"/>
+      <line x1="72" y1="105" x2="92" y2="105" stroke="#006233" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="72" y1="114" x2="92" y2="114" stroke="#006233" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="72" y1="123" x2="92" y2="123" stroke="#006233" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="108" y1="105" x2="128" y2="105" stroke="#006233" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="108" y1="114" x2="128" y2="114" stroke="#006233" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="108" y1="123" x2="128" y2="123" stroke="#006233" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M68 152 Q100 168 132 152" stroke="#006233" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="mt-1 text-center leading-tight">
+      <div class="text-sm font-extrabold text-[#004423]">نعيم بن مسعود</div>
+    </div>
+  </div>
+</template>
+
+<!-- شاشة تسجيل الدخول الموحدة (ظاهرة بشكل افتراضي حتى لا تظهر صفحة فارغة أبداً) -->
+<div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 royal-gradient">
+  <div class="w-full max-w-xl bg-white rounded-3xl shadow-2xl border-2 border-[#C5A059]/60 overflow-hidden fade-in">
+    <div class="p-6 text-center bg-gradient-to-b from-[#FAFBF9] to-white border-b border-gray-100">
+      <div id="loginEmblemSlot" class="flex justify-center"></div>
+      <h1 class="text-xl font-extrabold text-[#004423] mt-2">بوابة نعيم بن مسعود</h1>
+      <p class="text-xs text-gray-500 mt-0.5">تسجيل الدخول الموحد وتحديد الدور تلقائياً عبر رمز التحقق (SHA-256)</p>
+    </div>
+
+    <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="loginFullName" class="block text-xs font-bold text-gray-700 mb-1">الاسم الكامل</label>
+          <input id="loginFullName" type="text" required placeholder="الاسم الكامل" oninput="validateLoginFieldsLive()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-[#006233] outline-none text-xs font-bold" />
+          <div id="nameRuleHint" class="text-[11px] mt-1 font-semibold text-gray-400">3 أحرف على الأقل</div>
+        </div>
+
+        <div>
+          <label for="loginUsername" class="block text-xs font-bold text-gray-700 mb-1">اسم المستخدم (اليوزر)</label>
+          <input id="loginUsername" type="text" required placeholder="user_name" oninput="handleUsernameInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-[#006233] outline-none text-xs font-bold text-left" dir="ltr" />
+          <div id="usernameRuleHint" class="text-[11px] mt-1 font-semibold text-gray-400">يبدأ بحرف إنجليزي (3–20 خانة: حروف، أرقام، _ ، .)</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="loginEmail" class="block text-xs font-bold text-gray-700 mb-1">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" required placeholder="name@example.com" oninput="validateLoginFieldsLive()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-[#006233] outline-none text-xs font-bold text-left" dir="ltr" />
+          <div id="emailRuleHint" class="text-[11px] mt-1 font-semibold text-gray-400">صيغة بريد إلكتروني صحيحة</div>
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold text-gray-700 mb-1">كلمة المرور</label>
+          <div class="relative">
+            <input id="loginPassword" type="password" required placeholder="••••••••" oninput="validateLoginFieldsLive()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-[#006233] outline-none text-xs font-bold" />
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-[#006233] px-1.5 py-0.5 rounded bg-emerald-50">إظهار</button>
+          </div>
+          <div id="passwordRuleHint" class="text-[11px] mt-1 font-semibold text-gray-400">6 خانات على الأقل وتحتوي على حروف وأرقام</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label for="roleCodeInput" class="block text-xs font-bold text-gray-700">رمز التحقق (SHA-256)</label>
+          <span id="detectedRoleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gray-100 text-gray-600">الدور: بانتظار الرمز</span>
+        </div>
+        <input id="roleCodeInput" type="password" inputmode="numeric" autocomplete="off" required placeholder="أدخل رمز التشفير ليُحدَّد الدور تلقائياً" oninput="detectRoleAndAnalyzeCode()" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#006233] focus:ring-2 focus:ring-[#006233]/20 outline-none text-sm font-bold tracking-wider" />
+        <div id="codeAnalyzerBox" class="hidden mt-2 p-2.5 rounded-xl text-xs font-bold border"></div>
+      </div>
+
+      <!-- الحقول الخاصة بالمعلم تظهر تلقائياً عند إدخال رمز المعلم -->
+      <div id="teacherAutoFields" class="hidden space-y-3 p-3.5 rounded-2xl bg-[#F6F8F7] border border-[#C5A059]/50">
+        <div class="text-xs font-extrabold text-[#004423]">بيانات إسناد المعلم</div>
+        <div>
+          <input id="regTeacherSubject" type="text" placeholder="المادة الدراسية" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+        </div>
+        <div>
+          <div class="text-[11px] font-bold text-gray-600 mb-1.5">الفصول المسندة للمعلم</div>
+          <div id="regTeacherClassesGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-32 overflow-y-auto p-1"></div>
+        </div>
+      </div>
+
+      <button type="submit" class="w-full py-3 rounded-xl royal-gradient text-white font-extrabold text-sm shadow-lg hover:opacity-95 transition">دخول البوابة</button>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة إذن استيراد ملف Excel -->
+<div id="filePermissionModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#C5A059]/50 fade-in">
+    <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+      <h3 class="text-base font-extrabold text-[#004423]">استيراد ملف Excel للطلاب</h3>
+      <button type="button" onclick="closeFilePermissionModal()" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold">إغلاق</button>
+    </div>
+    <p class="text-xs text-gray-600 leading-relaxed my-4">
+      سيتم فتح نافذة اختيار ملف <span class="font-bold text-[#006233]">Excel (.xlsx, .xls)</span> لقراءة بيانات الطلاب وتوزيعهم على الفصول مباشرة والتحكم بكل طالب وفصل.
+    </p>
+    <div class="flex gap-2.5">
+      <button type="button" onclick="grantAndPickImportFile()" class="flex-1 py-2.5 rounded-xl royal-gradient text-white text-xs font-extrabold">اختيار ملف Excel الآن</button>
+      <button type="button" onclick="closeFilePermissionModal()" class="px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700">إلغاء</button>
+    </div>
+  </div>
+</div>
+<input id="hiddenExcelFileInput" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleExcelFileSelected(event)" />
+
+<!-- نافذة تعديل بيانات الطالب -->
+<div id="editStudentModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#C5A059]/50 fade-in space-y-3">
+    <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+      <h3 class="text-sm font-extrabold text-[#004423]">تعديل بيانات الطالب</h3>
+      <button type="button" onclick="closeEditStudentModal()" class="text-xs px-2.5 py-1 rounded-lg bg-gray-100 font-bold">إغلاق</button>
+    </div>
+    <form onsubmit="saveStudentEdit(event)" class="space-y-3">
+      <input id="editStudentId" type="hidden" />
+      <div>
+        <label class="block text-[11px] font-bold text-gray-600 mb-1">اسم الطالب</label>
+        <input id="editStudentName" type="text" required class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] font-bold text-gray-600 mb-1">رقم الجوال</label>
+          <input id="editStudentPhone" type="tel" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-gray-600 mb-1">رقم الهوية</label>
+          <input id="editStudentNationalId" type="text" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] font-bold text-gray-600 mb-1">الحالة الصحية</label>
+          <input id="editStudentHealth" type="text" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-gray-600 mb-1">الفصل</label>
+          <select id="editStudentClass" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold bg-white"></select>
+        </div>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl royal-gradient text-white text-xs font-extrabold">حفظ التعديلات</button>
+    </form>
+  </div>
+</div>
+
+<!-- الواجهة الرئيسية للتطبيق -->
+<div id="appShell" class="hidden min-h-screen flex flex-col">
+  <div class="print-only-header items-center justify-between border-b-2 border-[#006233] pb-3 mb-4 px-4 pt-2">
+    <div class="flex items-center gap-3">
+      <div id="printEmblemSlot"></div>
+      <div>
+        <div class="text-base font-extrabold text-[#004423]">نعيم بن مسعود</div>
+        <div id="printReportTitle" class="text-xs font-bold text-gray-600">تقرير رسمي</div>
+      </div>
+    </div>
+    <div id="printMeta" class="text-xs text-gray-600 text-left"></div>
+  </div>
+
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200 px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button type="button" onclick="toggleSidebar()" class="p-2 rounded-xl border border-gray-200 hover:bg-gray-50 text-[#004423] font-bold text-sm">☰</button>
+      <div class="flex items-center gap-2.5">
+        <div id="headerEmblemSlot" class="scale-50 -mx-5 -my-6"></div>
+        <div>
+          <div class="text-sm font-extrabold text-[#004423]">نعيم بن مسعود</div>
+          <div id="activeUserBadge" class="text-[11px] font-semibold text-gray-500"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap">
+      <button type="button" onclick="openFilePermissionModal()" class="px-3 py-1.5 rounded-xl bg-[#F6F8F7] hover:bg-emerald-50 border border-[#C5A059]/50 text-[#004423] text-xs font-bold">استيراد Excel</button>
+      <button type="button" onclick="exportToExcel()" class="px-3 py-1.5 rounded-xl bg-[#006233] hover:bg-[#004423] text-white text-xs font-bold">تصدير Excel</button>
+      <button type="button" onclick="triggerPdfPrint('تقرير بوابة نعيم بن مسعود')" class="px-3 py-1.5 rounded-xl bg-[#C5A059] hover:opacity-95 text-white text-xs font-bold">تصدير PDF</button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 relative">
+    <aside id="sidebar" class="no-print w-64 shrink-0 bg-white border-l border-gray-200 p-4 flex flex-col justify-between transition-all duration-200 z-20 fixed md:static inset-y-0 right-0 top-[57px] md:top-0">
+      <nav class="space-y-1.5">
+        <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-item w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 flex items-center justify-between">
+          <span>لوحة المتابعة</span>
+          <span class="text-xs text-[#C5A059]">●</span>
+        </button>
+        <button type="button" data-tab="attendance" onclick="switchTab('attendance')" class="nav-item w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 flex items-center justify-between">
+          <span>الرصد والمتابعة</span>
+          <span id="navStudentsCount" class="text-xs bg-gray-100 px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+        <button type="button" data-tab="import_controls" onclick="switchTab('import_controls')" class="nav-item w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 flex items-center justify-between">
+          <span>استيراد الطلاب والتحكمات</span>
+          <span class="text-xs text-[#006233] font-bold">Excel+</span>
+        </button>
+        <button type="button" data-tab="schedule" onclick="switchTab('schedule')" class="nav-item w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 flex items-center justify-between">
+          <span>جدول الحصص</span>
+          <span class="text-xs text-[#006233]">24</span>
+        </button>
+        <button type="button" data-tab="permissions" onclick="switchTab('permissions')" class="nav-item w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 flex items-center justify-between">
+          <span>الاستئذان</span>
+          <span id="navPendingPermBadge" class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+        <button type="button" data-tab="classes" onclick="switchTab('classes')" class="nav-item w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 flex items-center justify-between">
+          <span>الفصول والمعلمون</span>
+          <span class="text-xs text-gray-400">1–8</span>
+        </button>
+        <button type="button" data-tab="settings" onclick="switchTab('settings')" class="nav-item w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 flex items-center justify-between">
+          <span>الإعدادات والرموز</span>
+          <span class="text-xs text-gray-400">SHA</span>
+        </button>
+      </nav>
+
+      <div class="pt-4 border-t border-gray-100 space-y-2">
+        <button type="button" onclick="logoutSession()" class="w-full py-2 px-3 rounded-xl border border-gray-300 hover:bg-gray-50 text-xs font-bold text-gray-700">تسجيل خروج</button>
+        <button type="button" onclick="confirmPermanentSchoolExit()" class="w-full py-2 px-3 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-xs font-extrabold text-red-700">خروج نهائي للمدرسة</button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-6 space-y-6 max-w-7xl w-full mx-auto">
+
+      <!-- لوحة المتابعة -->
+      <section id="tab-dashboard" class="tab-panel space-y-6 fade-in">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs card-lift">
+            <div class="text-xs font-bold text-gray-500">إجمالي الفصول</div>
+            <div id="statClassesCount" class="text-2xl font-extrabold text-[#004423] mt-1">24</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs card-lift">
+            <div class="text-xs font-bold text-gray-500">الطلاب المسجلون</div>
+            <div id="statStudentsCount" class="text-2xl font-extrabold text-[#006233] mt-1">0</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs card-lift">
+            <div class="text-xs font-bold text-gray-500">المعلمون المسجلون</div>
+            <div id="statTeachersCount" class="text-2xl font-extrabold text-[#C5A059] mt-1">0</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs card-lift">
+            <div class="text-xs font-bold text-gray-500">طلبات الاستئذان</div>
+            <div id="statPermissionsCount" class="text-2xl font-extrabold text-gray-800 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="text-base font-extrabold text-[#004423]">الفصول الدراسية (8 فصول لكل مرحلة)</h2>
+            <button type="button" onclick="triggerPdfPrint('تقرير لوحة المتابعة - نعيم بن مسعود')" class="no-print px-3 py-1.5 rounded-xl bg-[#F6F8F7] hover:bg-emerald-50 border border-[#C5A059]/40 text-xs font-bold text-[#004423]">طباعة التقرير PDF</button>
+          </div>
+          <div id="dashboardGradesSummary" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- الرصد والمتابعة والتحكم بكل فصل -->
+      <section id="tab-attendance" class="tab-panel hidden space-y-5 fade-in">
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-[#004423]">الرصد والمتابعة والتحكم بطلاب كل فصل</h2>
+              <p class="text-xs text-gray-500 mt-0.5">اختر فصلاً للتحكم بطلابه، وتعديل بيانات الطالب أو نقله بين الفصول أو رصد الحضور والنقاط</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <select id="attendanceClassFilter" onchange="renderStudentsTable()" class="px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold bg-white outline-none focus:border-[#006233]"></select>
+              <button type="button" onclick="markAllVisiblePresent()" class="px-3 py-2 rounded-xl bg-[#006233] text-white text-xs font-bold">تحضير الكل حاضر</button>
+              <button type="button" onclick="triggerPdfPrint('كشف الحضور والمتابعة - نعيم بن مسعود')" class="px-3 py-2 rounded-xl bg-[#C5A059] text-white text-xs font-bold">تصدير PDF</button>
+            </div>
+          </div>
+
+          <form onsubmit="addStudentRecord(event)" class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 p-4 rounded-2xl bg-[#F6F8F7] border border-gray-200/80">
+            <input id="newStudentName" type="text" required placeholder="اسم الطالب *" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <input id="newStudentPhone" type="tel" placeholder="رقم الجوال" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <input id="newStudentNationalId" type="text" placeholder="رقم الهوية" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <input id="newStudentHealth" list="healthSuggestions" type="text" value="لا شيء" placeholder="الحالة الصحية (لا شيء)" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <datalist id="healthSuggestions">
+              <option value="لا شيء"></option>
+          <!-- إضافة طالب يدوياً مع الاسم والهوية والجوال والحالة الصحية فقط -->
+          <form onsubmit="addStudentRecord(event)" class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 p-4 rounded-2xl bg-[#F6F8F7] border border-gray-200/80">
+            <input id="newStudentName" type="text" required placeholder="اسم الطالب *" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <input id="newStudentNationalId" type="text" placeholder="رقم الهوية" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <input id="newStudentPhone" type="tel" placeholder="رقم الجوال" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <input id="newStudentHealth" type="text" value="لا شيء" placeholder="الحالة الصحية" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <button type="submit" class="px-4 py-2 rounded-xl royal-gradient text-white text-xs font-extrabold">إضافة طالب</button>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="border-b border-gray-200 text-xs font-extrabold text-gray-600 bg-[#FAFBF9]">
+                  <th class="py-3 px-3">الطالب</th>
+                  <th class="py-3 px-3">رقم الجوال</th>
+                  <th class="py-3 px-3">رقم الهوية</th>
+                  <th class="py-3 px-3">الحالة الصحية</th>
+                  <th class="py-3 px-3">الفصل</th>
+                  <th class="py-3 px-3">الحالة</th>
+                  <th class="py-3 px-3">النقاط</th>
+                  <th class="py-3 px-3 no-print">تحكم</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody" class="divide-y divide-gray-100 text-xs font-semibold"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم استيراد الطلاب والتحكمات -->
+      <section id="tab-import_controls" class="tab-panel hidden space-y-5 fade-in">
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-[#004423]">استيراد الطلاب من ملف Excel</h2>
+              <p class="text-xs text-gray-500 mt-0.5">يدعم الأعمدة: الاسم، الفصل، رقم الجوال، رقم الهوية، الحالة الصحية (افتراضياً: لا شيء)</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="downloadExcelTemplate()" class="px-3.5 py-2 rounded-xl bg-[#F6F8F7] hover:bg-emerald-50 border border-[#C5A059]/50 text-[#004423] text-xs font-bold">تحميل قالب Excel</button>
+              <button type="button" onclick="openFilePermissionModal()" class="px-4 py-2 rounded-xl royal-gradient text-white text-xs font-extrabold">اختيار ملف Excel للاستيراد</button>
+            </div>
+          </div>
+
+          <form onsubmit="bulkPasteStudents(event)" class="p-4 rounded-2xl bg-[#FAFBF9] border border-gray-200/80 space-y-3">
+            <div class="text-xs font-extrabold text-[#004423]">إضافة سريعة لقائمة طلاب إلى فصل محدد</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <select id="bulkTargetClass" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold outline-none focus:border-[#006233]"></select>
+              <input id="bulkDefaultHealth" type="text" value="لا شيء" placeholder="الحالة الصحية الافتراضية" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            </div>
+            <textarea id="bulkStudentsTextarea" rows="4" placeholder="اكتب اسم طالب في كل سطر (أو الاسم، الجوال، الهوية، الحالة الصحية)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#006233] hover:bg-[#004423] text-white text-xs font-extrabold">إضافة القائمة إلى الفصل</button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+          <h2 class="text-base font-extrabold text-[#004423]">تحكمات الفصول والطلاب</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl border border-gray-200 bg-[#FAFBF9] space-y-2.5">
+              <div class="text-xs font-extrabold text-[#004423]">نقل طلاب فصل بالكامل إلى فصل آخر</div>
+              <div class="grid grid-cols-2 gap-2">
+                <select id="transferFromClass" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold"></select>
+                <select id="transferToClass" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold"></select>
+              </div>
+              <button type="button" onclick="transferAllStudentsInClass()" class="w-full py-2 rounded-xl bg-[#006233] text-white text-xs font-extrabold">نقل جميع طلاب الفصل</button>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-gray-200 bg-[#FAFBF9] space-y-2.5">
+              <div class="text-xs font-extrabold text-red-700">حذف طلاب فصل محدد</div>
+              <select id="deleteClassStudentsSelect" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold"></select>
+              <button type="button" onclick="deleteStudentsOfSelectedClass()" class="w-full py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold">حذف طلاب الفصل المحدد</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" onclick="resetAllPointsToZero()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-extrabold">تصفير نقاط جميع الطلاب</button>
+            <button type="button" onclick="removeDuplicateStudentNames()" class="px-3.5 py-2 rounded-xl bg-[#F6F8F7] hover:bg-emerald-50 border border-gray-200 text-[#004423] text-xs font-extrabold">حذف الأسماء المكررة في نفس الفصل</button>
+            <button type="button" onclick="clearAllPermissionsLog()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-extrabold">مسح سجل الاستئذان</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- جدول الحصص -->
+      <section id="tab-schedule" class="tab-panel hidden space-y-5 fade-in">
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-[#004423]">جدول الحصص</h2>
+              <p id="scheduleRoleHint" class="text-xs text-gray-500 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <select id="scheduleClassSelect" onchange="renderScheduleMatrix()" class="px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold bg-white outline-none focus:border-[#006233]"></select>
+              <button type="button" onclick="triggerPdfPrint('جدول الحصص - نعيم بن مسعود')" class="px-3 py-2 rounded-xl bg-[#C5A059] text-white text-xs font-bold">تصدير الجدول PDF</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse">
+              <thead>
+                <tr class="bg-[#FAFBF9] border-b border-gray-200 text-xs font-extrabold text-[#004423]">
+                  <th class="py-3 px-2 border border-gray-100">اليوم</th>
+                  <th class="py-3 px-2 border border-gray-100">الحصة 1</th>
+                  <th class="py-3 px-2 border border-gray-100">الحصة 2</th>
+                  <th class="py-3 px-2 border border-gray-100">الحصة 3</th>
+                  <th class="py-3 px-2 border border-gray-100">الحصة 4</th>
+                  <th class="py-3 px-2 border border-gray-100">الحصة 5</th>
+                  <th class="py-3 px-2 border border-gray-100">الحصة 6</th>
+                  <th class="py-3 px-2 border border-gray-100">الحصة 7</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody" class="text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- الاستئذان -->
+      <section id="tab-permissions" class="tab-panel hidden space-y-5 fade-in">
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-base font-extrabold text-[#004423]">طلبات الاستئذان والربط المباشر</h2>
+            <button type="button" onclick="triggerPdfPrint('سجل الاستئذان - نعيم بن مسعود')" class="no-print px-3 py-2 rounded-xl bg-[#C5A059] text-white text-xs font-bold">تصدير PDF</button>
+          </div>
+
+          <form id="permissionForm" onsubmit="createPermissionRequest(event)" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-2.5 p-3.5 rounded-2xl bg-[#F6F8F7] border border-gray-200/70">
+            <input id="permStudentName" type="text" required placeholder="اسم الطالب" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <select id="permClassSelect" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold outline-none focus:border-[#006233]"></select>
+            <select id="permPeriodSelect" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold outline-none focus:border-[#006233]">
+              <option value="1">الحصة 1</option>
+              <option value="2">الحصة 2</option>
+              <option value="3">الحصة 3</option>
+              <option value="4">الحصة 4</option>
+              <option value="5">الحصة 5</option>
+              <option value="6">الحصة 6</option>
+              <option value="7">الحصة 7</option>
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-xl royal-gradient text-white text-xs font-extrabold">إرسال طلب الاستئذان</button>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="border-b border-gray-200 text-xs font-extrabold text-gray-600 bg-[#FAFBF9]">
+                  <th class="py-3 px-3">الطالب</th>
+                  <th class="py-3 px-3">الفصل</th>
+                  <th class="py-3 px-3">الحصة</th>
+                  <th class="py-3 px-3">المعلم المرتبط</th>
+                  <th class="py-3 px-3">الحالة</th>
+                  <th class="py-3 px-3 no-print">اعتماد</th>
+                </tr>
+              </thead>
+              <tbody id="permissionsTableBody" class="divide-y divide-gray-100 text-xs font-semibold"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- الفصول والمعلمون -->
+      <section id="tab-classes" class="tab-panel hidden space-y-5 fade-in">
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-base font-extrabold text-[#004423]">إدارة الفصول (8 فصول لكل مرحلة)</h2>
+            <button type="button" onclick="resetDefault24Classes()" class="no-print px-3 py-2 rounded-xl bg-[#F6F8F7] hover:bg-emerald-50 border border-[#C5A059]/50 text-xs font-bold text-[#004423]">إعادة ضبط 24 فصلاً</button>
+          </div>
+
+          <form onsubmit="addNewClassItem(event)" class="no-print grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-[#F6F8F7] border border-gray-200/70">
+            <select id="newClassGrade" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-bold outline-none focus:border-[#006233]">
+              <option value="أول">أول</option>
+              <option value="ثاني">ثاني</option>
+              <option value="ثالث">ثالث</option>
+            </select>
+            <input id="newClassNumber" type="text" required placeholder="رقم الفصل (مثال: 9)" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <button type="submit" class="px-4 py-2 rounded-xl royal-gradient text-white text-xs font-extrabold">إضافة فصل</button>
+          </form>
+
+          <div id="classesManagerGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+          <h2 class="text-base font-extrabold text-[#004423]">سجل المعلمين المسجلين</h2>
+          <form onsubmit="addTeacherByAdmin(event)" class="no-print grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-[#F6F8F7] border border-gray-200/70">
+            <input id="adminTeacherName" type="text" required placeholder="اسم المعلم" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <input id="adminTeacherSubject" type="text" required placeholder="المادة" class="px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs font-semibold outline-none focus:border-[#006233]" />
+            <button type="submit" class="px-4 py-2 rounded-xl royal-gradient text-white text-xs font-extrabold">إضافة معلم</button>
+          </form>
+          <div id="teachersListContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- الإعدادات والرموز -->
+      <section id="tab-settings" class="tab-panel hidden space-y-5 fade-in">
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs space-y-4">
+          <h2 class="text-base font-extrabold text-[#004423]">تشفير رموز التحقق (SHA-256)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl border border-gray-200 space-y-2">
+              <div class="text-xs font-extrabold text-[#004423]">رمز المدير</div>
+              <input id="newCodePrincipal" type="text" placeholder="رمز جديد للمدير" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+              <button type="button" onclick="updateRoleCodeHash('principal', 'newCodePrincipal')" class="w-full py-2 rounded-xl bg-[#006233] text-white text-xs font-bold">تحديث وتشفير</button>
+            </div>
+            <div class="p-4 rounded-2xl border border-gray-200 space-y-2">
+              <div class="text-xs font-extrabold text-[#004423]">رمز المرشد / الوكيل</div>
+              <input id="newCodeCounselor" type="text" placeholder="رمز جديد للمرشد / الوكيل" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+              <button type="button" onclick="updateRoleCodeHash('counselor', 'newCodeCounselor')" class="w-full py-2 rounded-xl bg-[#006233] text-white text-xs font-bold">تحديث وتشفير</button>
+            </div>
+            <div class="p-4 rounded-2xl border border-gray-200 space-y-2">
+              <div class="text-xs font-extrabold text-[#004423]">رمز المعلم</div>
+              <input id="newCodeTeacher" type="text" placeholder="رمز جديد للمعلم" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+              <button type="button" onclick="updateRoleCodeHash('teacher', 'newCodeTeacher')" class="w-full py-2 rounded-xl bg-[#006233] text-white text-xs font-bold">تحديث وتشفير</button>
+            </div>
+          </div>
+          <div class="pt-2">
+            <button type="button" onclick="restoreDefaultRoleHashes()" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-extrabold text-gray-800">استعادة الرموز الافتراضية</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'naim_bin_masoud_portal_final_v1';
+const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+const PERIODS = [1, 2, 3, 4, 5, 6, 7];
+const DEFAULT_CODES = { principal: '102030', counselor: '889077', teacher: '445566' };
+
+function showGlobalAlert(msg) {
+  try {
+    const banner = document.getElementById('globalAlertBanner');
+    const text = document.getElementById('globalAlertText');
+    if (!banner || !text) return;
+    text.textContent = String(msg || '');
+    banner.classList.remove('hidden');
+  } catch (_) {}
+}
+
+function hideGlobalAlert() {
+  try {
+    const banner = document.getElementById('globalAlertBanner');
+    if (banner) banner.classList.add('hidden');
+  } catch (_) {}
+}
+
+window.addEventListener('error', (event) => {
+  const detail = event && event.message ? ` (${event.message})` : '';
+  showGlobalAlert(`تمت معالجة خطأ تلقائياً${detail}`);
+});
+
+window.addEventListener('unhandledrejection', () => {
+  showGlobalAlert('تعذر إتمام عملية غير متزامنة وتم الإبقاء على عمل البوابة.');
+});
+
+function normalizeDigits(raw) {
+  if (raw == null) return '';
+  const ar = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  const fa = {'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+  return String(raw)
+    .replace(/[\u200B-\u200D\uFEFF\s]/g, '')
+    .replace(/[٠-٩]/g, d => ar[d] || d)
+    .replace(/[۰-۹]/g, d => fa[d] || d);
+}
+
+async function computeHash(plainText) {
+  const clean = normalizeDigits(plainText);
+  if (!clean) return '';
+  try {
+    if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(clean));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (_) {}
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < clean.length; i++) {
+    const c = clean.charCodeAt(i);
+    h1 ^= c;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= (c + i);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(4);
+}
+
+function buildDefault24Classes() {
+  const grades = ['أول', 'ثاني', 'ثالث'];
+  const list = [];
+  grades.forEach(grade => {
+    for (let i = 1; i <= 8; i++) {
+      list.push({ id: `${grade}_${i}`, grade, number: String(i), label: `${grade} ${i}` });
+    }
+  });
+  return list;
+}
+
+function buildEmptyState() {
+  return {
+    codeHashes: {},
+    classes: buildDefault24Classes(),
+    students: [],
+    teachers: [],
+    schedules: {},
+    permissions: [],
+    session: null
+  };
+}
+
+let state = buildEmptyState();
+let detectedRoleFromCode = null;
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (_) {
+    showGlobalAlert('تعذر حفظ البيانات محلياً.');
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    state = {
+      ...buildEmptyState(),
+      ...parsed,
+      classes: Array.isArray(parsed.classes) && parsed.classes.length ? parsed.classes : buildDefault24Classes(),
+      students: Array.isArray(parsed.students) ? parsed.students : [],
+      teachers: Array.isArray(parsed.teachers) ? parsed.teachers : [],
+      schedules: parsed.schedules && typeof parsed.schedules === 'object' ? parsed.schedules : {},
+      permissions: Array.isArray(parsed.permissions) ? parsed.permissions : [],
+      codeHashes: parsed.codeHashes && typeof parsed.codeHashes === 'object' ? parsed.codeHashes : {}
+    };
+  } catch (_) {
+    state = buildEmptyState();
+  }
+}
+
+async function ensureDefaultHashes() {
+  for (const role of Object.keys(DEFAULT_CODES)) {
+    if (!state.codeHashes[role]) {
+      state.codeHashes[role] = await computeHash(DEFAULT_CODES[role]);
+    }
+  }
+  saveState();
+}
+
+function mountEmblems() {
+  try {
+    const tpl = document.getElementById('naimEmblemTemplate');
+    if (!tpl) return;
+    ['loginEmblemSlot', 'headerEmblemSlot', 'printEmblemSlot'].forEach(id => {
+      const slot = document.getElementById(id);
+      if (slot) {
+        slot.innerHTML = '';
+        slot.appendChild(tpl.content.cloneNode(true));
+      }
+    });
+  } catch (_) {}
+}
+
+function togglePasswordVisibility() {
+  const inp = document.getElementById('loginPassword');
+  if (!inp) return;
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function handleUsernameInput() {
+  const inp = document.getElementById('loginUsername');
+  if (!inp) return;
+  const sanitized = inp.value.replace(/[^A-Za-z0-9_.]/g, '');
+  if (inp.value !== sanitized) inp.value = sanitized;
+  validateLoginFieldsLive();
+}
+
+function isValidUsername(u) {
+  return /^[A-Za-z][A-Za-z0-9_.]{2,19}$/.test(u);
+}
+
+function isValidEmail(e) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+}
+
+function isValidPassword(p) {
+  return typeof p === 'string' && p.length >= 6 && /[A-Za-z\u0600-\u06FF]/.test(p) && /[0-9\u0660-\u0669]/.test(p);
+}
+
+function validateLoginFieldsLive() {
+  try {
+    const name = (document.getElementById('loginFullName')?.value || '').trim();
+    const user = (document.getElementById('loginUsername')?.value || '').trim();
+    const email = (document.getElementById('loginEmail')?.value || '').trim();
+    const pass = document.getElementById('loginPassword')?.value || '';
+
+    const nameHint = document.getElementById('nameRuleHint');
+    const userHint = document.getElementById('usernameRuleHint');
+    const emailHint = document.getElementById('emailRuleHint');
+    const passHint = document.getElementById('passwordRuleHint');
+
+    if (nameHint) {
+      const ok = name.length >= 3;
+      nameHint.textContent = ok ? 'الاسم مطابق للشروط' : '3 أحرف على الأقل';
+      nameHint.className = `text-[11px] mt-1 font-semibold ${ok ? 'text-[#006233]' : 'text-gray-400'}`;
+    }
+    if (userHint) {
+      const ok = isValidUsername(user);
+      userHint.textContent = ok ? 'اليوزر مطابق للشروط' : 'يبدأ بحرف إنجليزي (3–20 خانة: حروف، أرقام، _ ، .)';
+      userHint.className = `text-[11px] mt-1 font-semibold ${ok ? 'text-[#006233]' : (user ? 'text-amber-700' : 'text-gray-400')}`;
+    }
+    if (emailHint) {
+      const ok = isValidEmail(email);
+      emailHint.textContent = ok ? 'البريد الإلكتروني صحيح' : 'صيغة بريد إلكتروني صحيحة';
+      emailHint.className = `text-[11px] mt-1 font-semibold ${ok ? 'text-[#006233]' : (email ? 'text-amber-700' : 'text-gray-400')}`;
+    }
+    if (passHint) {
+      const ok = isValidPassword(pass);
+      passHint.textContent = ok ? 'كلمة المرور مطابقة للشروط' : '6 خانات على الأقل وتحتوي على حروف وأرقام';
+      passHint.className = `text-[11px] mt-1 font-semibold ${ok ? 'text-[#006233]' : (pass ? 'text-amber-700' : 'text-gray-400')}`;
+    }
+  } catch (_) {}
+}
+
+function renderTeacherClassPicker() {
+  const grid = document.getElementById('regTeacherClassesGrid');
+  if (!grid) return;
+  grid.innerHTML = state.classes.map(c => `
+    <label class="flex items-center gap-1 p-1.5 rounded-lg bg-white border border-gray-200 text-[11px] font-bold cursor-pointer hover:border-[#006233]">
+      <input type="checkbox" value="${c.id}" class="reg-class-cb accent-[#006233]" />
+      <span class="truncate">${escapeHtml(c.label)}</span>
+    </label>
+  `).join('');
+}
+
+async function detectRoleAndAnalyzeCode() {
+  try {
+    const input = document.getElementById('roleCodeInput');
+    const box = document.getElementById('codeAnalyzerBox');
+    const badge = document.getElementById('detectedRoleBadge');
+    const teacherBox = document.getElementById('teacherAutoFields');
+    if (!input || !box || !badge) return;
+
+    const clean = normalizeDigits(input.value);
+    detectedRoleFromCode = null;
+
+    if (!clean) {
+      box.classList.add('hidden');
+      badge.textContent = 'الدور: بانتظار الرمز';
+      badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gray-100 text-gray-600';
+      if (teacherBox) teacherBox.classList.add('hidden');
+      return;
+    }
+
+    const enteredHash = await computeHash(clean);
+    const roleNames = {
+      principal: 'المدير',
+      counselor: 'المرشد / الوكيل',
+      teacher: 'المعلم'
+    };
+
+    for (const r of Object.keys(roleNames)) {
+      if (state.codeHashes[r] && state.codeHashes[r] === enteredHash) {
+        detectedRoleFromCode = r;
+        break;
+      }
+    }
+
+    box.classList.remove('hidden');
+    if (detectedRoleFromCode) {
+      const label = roleNames[detectedRoleFromCode];
+      badge.textContent = `الدور: ${label}`;
+      badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-[#004423]';
+      box.className = 'mt-2 p-2.5 rounded-xl text-xs font-bold border border-emerald-300 bg-emerald-50 text-[#004423]';
+      box.textContent = `تم تحديد الدور تلقائياً: ${label}`;
+      if (teacherBox) {
+        teacherBox.classList.toggle('hidden', detectedRoleFromCode !== 'teacher');
+        if (detectedRoleFromCode === 'teacher') renderTeacherClassPicker();
+      }
+    } else {
+      badge.textContent = 'الدور: غير معروف';
+      badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-red-100 text-red-700';
+      box.className = 'mt-2 p-2.5 rounded-xl text-xs font-bold border border-red-200 bg-red-50 text-red-700';
+      box.textContent = 'رمز التشفير غير مطابق لأي دور';
+      if (teacherBox) teacherBox.classList.add('hidden');
+    }
+  } catch (_) {}
+}
+
+async function handleLoginSubmit(e) {
+  e.preventDefault();
+  hideGlobalAlert();
+
+  const fullName = (document.getElementById('loginFullName')?.value || '').trim();
+  const username = (document.getElementById('loginUsername')?.value || '').trim();
+  const email = (document.getElementById('loginEmail')?.value || '').trim();
+  const password = document.getElementById('loginPassword')?.value || '';
+  const codeVal = normalizeDigits(document.getElementById('roleCodeInput')?.value || '');
+
+  if (fullName.length < 3) {
+    showGlobalAlert('يرجى إدخال الاسم الكامل (3 أحرف على الأقل).');
+    return;
+  }
+  if (!isValidUsername(username)) {
+    showGlobalAlert('يرجى إدخال اسم مستخدم مطابق للشروط (يبدأ بحرف إنجليزي، 3–20 خانة).');
+    return;
+  }
+  if (!isValidEmail(email)) {
+    showGlobalAlert('يرجى إدخال بريد إلكتروني صحيح.');
+    return;
+  }
+  if (!isValidPassword(password)) {
+    showGlobalAlert('يرجى إدخال كلمة مرور مطابقة للشروط (6 خانات على الأقل وتحتوي على حروف وأرقام).');
+    return;
+  }
+  if (!codeVal) {
+    showGlobalAlert('يرجى إدخال رمز التشفير.');
+    return;
+  }
+
+  await detectRoleAndAnalyzeCode();
+  if (!detectedRoleFromCode) {
+    showGlobalAlert('رمز التشفير غير صحيح.');
+    return;
+  }
+
+  const roleLabels = {
+    principal: 'المدير',
+    counselor: 'المرشد / الوكيل',
+    teacher: 'المعلم'
+  };
+
+  let teacherId = null;
+  if (detectedRoleFromCode === 'teacher') {
+    const sub = (document.getElementById('regTeacherSubject')?.value || '').trim() || 'عام';
+    const classIds = Array.from(document.querySelectorAll('.reg-class-cb:checked')).map(cb => cb.value);
+    let existing = state.teachers.find(t => t.name === fullName);
+    if (existing) {
+      existing.subject = sub;
+      if (classIds.length) existing.classIds = classIds;
+      teacherId = existing.id;
+    } else {
+      teacherId = 't_' + Date.now();
+      state.teachers.push({ id: teacherId, name: fullName, subject: sub, classIds });
+    }
+  }
+
+  state.session = {
+    role: detectedRoleFromCode,
+    roleLabel: roleLabels[detectedRoleFromCode],
+    fullName,
+    username,
+    email,
+    teacherId,
+    loginAt: new Date().toISOString()
+  };
+  saveState();
+  enterAppShell();
+}
+
+function enterAppShell() {
+  document.getElementById('loginScreen')?.classList.add('hidden');
+  document.getElementById('appShell')?.classList.remove('hidden');
+  const s = state.session || {};
+  const badge = document.getElementById('activeUserBadge');
+  if (badge) badge.textContent = `${s.fullName || ''} (@${s.username || ''}) — ${s.roleLabel || ''}`;
+  switchTab('dashboard');
+  refreshAllViews();
+}
+
+function logoutSession() {
+  state.session = null;
+  saveState();
+  document.getElementById('appShell')?.classList.add('hidden');
+  document.getElementById('loginScreen')?.classList.remove('hidden');
+  const inp = document.getElementById('roleCodeInput');
+  if (inp) inp.value = '';
+  detectRoleAndAnalyzeCode();
+}
+
+function confirmPermanentSchoolExit() {
+  if (!confirm('هل تريد الخروج النهائي للمدرسة ومسح جميع البيانات المحلية؟')) return;
+  if (!confirm('تأكيد نهائي: سيتم مسح جميع بيانات المدرسة نهائياً. هل أنت متأكد؟')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = buildEmptyState();
+  ensureDefaultHashes().then(() => {
+    document.getElementById('appShell')?.classList.add('hidden');
+    document.getElementById('loginScreen')?.classList.remove('hidden');
+    document.getElementById('loginForm')?.reset();
+    detectRoleAndAnalyzeCode();
+    validateLoginFieldsLive();
+    showGlobalAlert('تم تنفيذ الخروج النهائي للمدرسة وتصفير البيانات.');
+  });
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar')?.classList.toggle('hidden');
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  const target = document.getElementById(`tab-${tabName}`);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+
+  if (window.innerWidth < 768) {
+    document.getElementById('sidebar')?.classList.add('hidden');
+  }
+  refreshAllViews();
+}
+
+function refreshAllViews() {
+  try {
+    populateAllClassSelects();
+    renderDashboard();
+    renderStudentsTable();
+    renderScheduleMatrix();
+    renderPermissionsTable();
+    renderClassesManager();
+    renderTeachersList();
+    updateNavBadges();
+  } catch (_) {}
+}
+
+function populateAllClassSelects() {
+  ['attendanceClassFilter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = `<option value="ALL">جميع الفصول</option>` + state.classes.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
+    if (prev && Array.from(el.options).some(o => o.value === prev)) el.value = prev;
+  });
+
+  [
+    'newStudentClass', 'bulkTargetClass', 'transferFromClass',
+    'transferToClass', 'deleteClassStudentsSelect', 'scheduleClassSelect',
+    'permClassSelect', 'editStudentClass'
+  ].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = state.classes.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
+    if (prev && Array.from(el.options).some(o => o.value === prev)) el.value = prev;
+  });
+}
+
+function updateNavBadges() {
+  const sc = document.getElementById('navStudentsCount');
+  const pb = document.getElementById('navPendingPermBadge');
+  if (sc) sc.textContent = String(state.students.length);
+  if (pb) pb.textContent = String(state.permissions.filter(p => p.status === 'معلق').length);
+}
+
+function renderDashboard() {
+  document.getElementById('statClassesCount').textContent = String(state.classes.length);
+  document.getElementById('statStudentsCount').textContent = String(state.students.length);
+  document.getElementById('statTeachersCount').textContent = String(state.teachers.length);
+  document.getElementById('statPermissionsCount').textContent = String(state.permissions.length);
+
+  const grades = ['أول', 'ثاني', 'ثالث'];
+  document.getElementById('dashboardGradesSummary').innerHTML = grades.map(g => {
+    const gClasses = state.classes.filter(c => c.grade === g);
+    const gStudents = state.students.filter(s => gClasses.some(c => c.id === s.classId));
+    return `
+      <div class="p-4 rounded-2xl border border-gray-200/80 bg-[#FAFBF9]">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-extrabold text-[#004423]">مرحلة ${g}</span>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#006233]">${gClasses.length} فصول</span>
+        </div>
+        <div class="text-xs text-gray-600 mb-2.5">عدد الطلاب: <span class="font-extrabold text-gray-800">${gStudents.length}</span></div>
+        <div class="flex flex-wrap gap-1.5">
+          ${gClasses.map(c => `<button type="button" onclick="jumpToClassStudents('${c.id}')" class="px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-gray-200 text-[11px] font-bold text-gray-700">${escapeHtml(c.label)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function jumpToClassStudents(classId) {
+  switchTab('attendance');
+  const sel = document.getElementById('attendanceClassFilter');
+  if (sel) {
+    sel.value = classId;
+    renderStudentsTable();
+  }
+}
+
+function addStudentRecord(e) {
+  e.preventDefault();
+  const name = (document.getElementById('newStudentName').value || '').trim();
+  const nationalId = (document.getElementById('newStudentNationalId').value || '').trim();
+  const phone = (document.getElementById('newStudentPhone').value || '').trim();
+  const healthRaw = (document.getElementById('newStudentHealth').value || '').trim();
+  const health = healthRaw || 'لا شيء';
+  const filterVal = document.getElementById('attendanceClassFilter')?.value;
+  const classId = (filterVal && filterVal !== 'ALL') ? filterVal : (state.classes[0]?.id || '');
+  if (!name) return;
+
+  state.students.push({
+    id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    name,
+    phone,
+    nationalId,
+    health,
+    classId,
+    status: 'حاضر',
+    points: 0
+  });
+  saveState();
+  document.getElementById('newStudentName').value = '';
+  document.getElementById('newStudentNationalId').value = '';
+  document.getElementById('newStudentPhone').value = '';
+  document.getElementById('newStudentHealth').value = 'لا شيء';
+  refreshAllViews();
+}
+
+function openEditStudentModal(studentId) {
+  const st = state.students.find(s => s.id === studentId);
+  if (!st) return;
+  populateAllClassSelects();
+  document.getElementById('editStudentId').value = st.id;
+  document.getElementById('editStudentName').value = st.name || '';
+  document.getElementById('editStudentPhone').value = st.phone || '';
+  document.getElementById('editStudentNationalId').value = st.nationalId || '';
+  document.getElementById('editStudentHealth').value = st.health || 'لا شيء';
+  document.getElementById('editStudentClass').value = st.classId || (state.classes[0]?.id || '');
+  document.getElementById('editStudentModal')?.classList.remove('hidden');
+}
+
+function closeEditStudentModal() {
+  document.getElementById('editStudentModal')?.classList.add('hidden');
+}
+
+function saveStudentEdit(e) {
+  e.preventDefault();
+  const id = document.getElementById('editStudentId')?.value;
+  const st = state.students.find(s => s.id === id);
+  if (!st) return;
+  st.name = (document.getElementById('editStudentName')?.value || '').trim() || st.name;
+  st.phone = (document.getElementById('editStudentPhone')?.value || '').trim();
+  st.nationalId = (document.getElementById('editStudentNationalId')?.value || '').trim();
+  st.health = (document.getElementById('editStudentHealth')?.value || '').trim() || 'لا شيء';
+  st.classId = document.getElementById('editStudentClass')?.value || st.classId;
+  saveState();
+  closeEditStudentModal();
+  refreshAllViews();
+}
+
+function setStudentStatus(studentId, status) {
+  const st = state.students.find(s => s.id === studentId);
+  if (!st) return;
+  st.status = status;
+  saveState();
+  refreshAllViews();
+}
+
+function adjustStudentPoints(studentId, delta) {
+  const st = state.students.find(s => s.id === studentId);
+  if (!st) return;
+  st.points = (Number(st.points) || 0) + delta;
+  saveState();
+  refreshAllViews();
+}
+
+function deleteStudentRecord(studentId) {
+  state.students = state.students.filter(s => s.id !== studentId);
+  saveState();
+  refreshAllViews();
+}
+
+function markAllVisiblePresent() {
+  const filterVal = document.getElementById('attendanceClassFilter')?.value || 'ALL';
+  state.students.forEach(s => {
+    if (filterVal === 'ALL' || s.classId === filterVal) s.status = 'حاضر';
+  });
+  saveState();
+  refreshAllViews();
+}
+
+function renderStudentsTable() {
+  const tbody = document.getElementById('studentsTableBody');
+  if (!tbody) return;
+  const filterVal = document.getElementById('attendanceClassFilter')?.value || 'ALL';
+  const rows = state.students.filter(s => filterVal === 'ALL' || s.classId === filterVal);
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-gray-400">لا توجد سجلات طلاب في هذا الاختيار</td></tr>`;
+    return;
+  }
+  const classMap = Object.fromEntries(state.classes.map(c => [c.id, c.label]));
+  const badgeStyle = {
+    'حاضر': 'bg-emerald-100 text-[#006233]',
+    'غائب': 'bg-red-100 text-red-700',
+    'مستأذن': 'bg-amber-100 text-amber-800'
+  };
+
+  tbody.innerHTML = rows.map(st => {
+    const healthVal = st.health || 'لا شيء';
+    const healthCls = healthVal === 'لا شيء' ? 'bg-gray-100 text-gray-600' : 'bg-amber-50 text-amber-800 border border-amber-200';
+    return `
+      <tr class="hover:bg-[#FAFBF9]">
+        <td class="py-2.5 px-3 font-extrabold text-gray-800">${escapeHtml(st.name)}</td>
+        <td class="py-2.5 px-3 text-gray-600">${escapeHtml(st.phone || '—')}</td>
+        <td class="py-2.5 px-3 text-gray-600">${escapeHtml(st.nationalId || '—')}</td>
+        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${healthCls}">${escapeHtml(healthVal)}</span></td>
+        <td class="py-2.5 px-3 text-[#004423] font-bold">${escapeHtml(classMap[st.classId] || st.classId)}</td>
+        <td class="py-2.5 px-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeStyle[st.status] || 'bg-gray-100 text-gray-700'}">${escapeHtml(st.status)}</span></td>
+        <td class="py-2.5 px-3 font-extrabold text-[#004423]">${Number(st.points) || 0}</td>
+        <td class="py-2.5 px-3 no-print">
+          <div class="flex items-center gap-1 flex-wrap">
+            <button type="button" onclick="openEditStudentModal('${st.id}')" class="px-2 py-1 rounded-lg bg-[#F6F8F7] hover:bg-emerald-50 border border-gray-200 text-[#004423] text-[11px] font-bold">تعديل</button>
+            <button type="button" onclick="setStudentStatus('${st.id}', 'حاضر')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#006233] text-[11px] font-bold">حاضر</button>
+            <button type="button" onclick="setStudentStatus('${st.id}', 'غائب')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold">غائب</button>
+            <button type="button" onclick="setStudentStatus('${st.id}', 'مستأذن')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold">مستأذن</button>
+            <button type="button" onclick="adjustStudentPoints('${st.id}', 1)" class="px-2 py-1 rounded-lg bg-emerald-50/70 text-[#006233] text-[11px] font-bold">+1</button>
+            <button type="button" onclick="adjustStudentPoints('${st.id}', -1)" class="px-2 py-1 rounded-lg bg-gray-100 text-gray-700 text-[11px] font-bold">-1</button>
+            <button type="button" onclick="deleteStudentRecord('${st.id}')" class="px-2 py-1 rounded-lg text-red-600 hover:bg-red-50 text-[11px] font-bold">حذف</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function openFilePermissionModal() {
+  document.getElementById('filePermissionModal')?.classList.remove('hidden');
+}
+
+function closeFilePermissionModal() {
+  document.getElementById('filePermissionModal')?.classList.add('hidden');
+}
+
+async function grantAndPickImportFile() {
+  closeFilePermissionModal();
+  if (window.showOpenFilePicker) {
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        multiple: false,
+        types: [{
+          description: 'ملفات Excel',
+          accept: {
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
+            'application/vnd.ms-excel': ['.xls']
+          }
+        }]
+      });
+      const file = await handle.getFile();
+      await processImportedExcelFile(file);
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  document.getElementById('hiddenExcelFileInput')?.click();
+}
+
+function handleExcelFileSelected(e) {
+  const file = e.target.files?.[0];
+  if (file) processImportedExcelFile(file);
+  e.target.value = '';
+}
+
+async function processImportedExcelFile(file) {
+  if (!window.XLSX) {
+    showGlobalAlert('تعذر قراءة ملف Excel حالياً.');
+    return;
+  }
+  const buffer = await file.arrayBuffer();
+  const wb = XLSX.read(buffer, { type: 'array' });
+  const firstSheet = wb.Sheets[wb.SheetNames[0]];
+  const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+  let count = 0;
+
+  rows.forEach(row => {
+    const name = String(row['الاسم'] || row['اسم الطالب'] || row['name'] || row['Name'] || '').trim();
+    if (!name) return;
+    const classLabel = String(row['الفصل'] || row['class'] || row['Class'] || '').trim();
+    const phone = String(row['رقم الجوال'] || row['الجوال'] || row['phone'] || '').trim();
+    const nationalId = String(row['رقم الهوية'] || row['الهوية'] || row['id'] || '').trim();
+    const healthRaw = String(row['الحالة الصحية'] || row['الصحة'] || row['health'] || '').trim();
+    const health = healthRaw || 'لا شيء';
+
+    let matchedClass = state.classes.find(c => c.label === classLabel);
+    if (!matchedClass && classLabel) {
+      matchedClass = { id: 'imp_' + Date.now() + '_' + count, grade: classLabel, number: '', label: classLabel };
+      state.classes.push(matchedClass);
+    }
+    const targetClassId = matchedClass ? matchedClass.id : (state.classes[0]?.id || '');
+
+    state.students.push({
+      id: 'st_xl_' + Date.now() + '_' + count,
+      name,
+      phone,
+      nationalId,
+      health,
+      classId: targetClassId,
+      status: 'حاضر',
+      points: 0
+    });
+    count++;
+  });
+
+  saveState();
+  switchTab('attendance');
+  showGlobalAlert(`تم استيراد ${count} طالب من ملف Excel بنجاح.`);
+}
+
+function downloadExcelTemplate() {
+  if (!window.XLSX) return;
+  const sample = [{
+    'الاسم': 'طالب مثال',
+    'الفصل': 'أول 1',
+    'رقم الجوال': '0500000000',
+    'رقم الهوية': '1000000000',
+    'الحالة الصحية': 'لا شيء'
+  }];
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(sample);
+  XLSX.utils.book_append_sheet(wb, ws, 'الطلاب');
+  XLSX.writeFile(wb, 'naim_students_template.xlsx');
+}
+
+function bulkPasteStudents(e) {
+  e.preventDefault();
+  const classId = document.getElementById('bulkTargetClass')?.value || (state.classes[0]?.id || '');
+  const defHealth = (document.getElementById('bulkDefaultHealth')?.value || '').trim() || 'لا شيء';
+  const rawText = document.getElementById('bulkStudentsTextarea')?.value || '';
+  const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!lines.length || !classId) return;
+
+  lines.forEach((line, idx) => {
+    const parts = line.split(/[,،|]/).map(p => p.trim());
+    const name = parts[0] || '';
+    if (!name) return;
+    state.students.push({
+      id: 'st_blk_' + Date.now() + '_' + idx,
+      name,
+      phone: parts[1] || '',
+      nationalId: parts[2] || '',
+      health: (parts[3] || '').trim() || defHealth,
+      classId,
+      status: 'حاضر',
+      points: 0
+    });
+  });
+
+  saveState();
+  document.getElementById('bulkStudentsTextarea').value = '';
+  switchTab('attendance');
+  showGlobalAlert(`تمت إضافة ${lines.length} طالب إلى الفصل.`);
+}
+
+function transferAllStudentsInClass() {
+  const fromId = document.getElementById('transferFromClass')?.value;
+  const toId = document.getElementById('transferToClass')?.value;
+  if (!fromId || !toId || fromId === toId) {
+    showGlobalAlert('اختر فصل البداية وفصلاً مختلفاً للنقل إليه.');
+    return;
+  }
+  let moved = 0;
+  state.students.forEach(s => {
+    if (s.classId === fromId) {
+      s.classId = toId;
+      moved++;
+    }
+  });
+  saveState();
+  refreshAllViews();
+  showGlobalAlert(`تم نقل ${moved} طالب بنجاح.`);
+}
+
+function deleteStudentsOfSelectedClass() {
+  const classId = document.getElementById('deleteClassStudentsSelect')?.value;
+  if (!classId) return;
+  const before = state.students.length;
+  state.students = state.students.filter(s => s.classId !== classId);
+  saveState();
+  refreshAllViews();
+  showGlobalAlert(`تم حذف ${before - state.students.length} طالب من الفصل المحدد.`);
+}
+
+function resetAllPointsToZero() {
+  state.students.forEach(s => { s.points = 0; });
+  saveState();
+  refreshAllViews();
+  showGlobalAlert('تم تصفير نقاط جميع الطلاب.');
+}
+
+function removeDuplicateStudentNames() {
+  const seen = new Set();
+  const unique = [];
+  state.students.forEach(s => {
+    const key = `${s.classId}__${s.name.trim()}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      unique.push(s);
+    }
+  });
+  const removed = state.students.length - unique.length;
+  state.students = unique;
+  saveState();
+  refreshAllViews();
+  showGlobalAlert(`تم حذف ${removed} سجل مكرر.`);
+}
+
+function clearAllPermissionsLog() {
+  state.permissions = [];
+  saveState();
+  refreshAllViews();
+  showGlobalAlert('تم مسح سجل الاستئذان.');
+}
+
+function canAssignSchedule() {
+  const r = state.session?.role;
+  return r === 'principal' || r === 'counselor';
+}
+
+function renderScheduleMatrix() {
+  const classId = document.getElementById('scheduleClassSelect')?.value || state.classes[0]?.id;
+  const tbody = document.getElementById('scheduleTableBody');
+  const hint = document.getElementById('scheduleRoleHint');
+  if (!classId || !tbody) return;
+
+  const editable = canAssignSchedule();
+  if (hint) {
+    hint.textContent = editable
+      ? 'يمكن للمدير والمرشد/الوكيل إسناد المعلم لكل حصة.'
+      : 'عرض جدول الحصص للمعلم.';
+  }
+  if (!state.schedules[classId]) state.schedules[classId] = {};
+
+  tbody.innerHTML = DAYS.map(day => {
+    const cells = PERIODS.map(p => {
+      const key = `${day}_${p}`;
+      const assignedTeacherId = state.schedules[classId][key] || '';
+      if (editable) {
+        const options = `<option value="">-- اختر المعلم --</option>` + state.teachers.map(t =>
+          `<option value="${t.id}" ${t.id === assignedTeacherId ? 'selected' : ''}>${escapeHtml(t.name)} (${escapeHtml(t.subject)})</option>`
+        ).join('');
+        return `<td class="p-1.5 border border-gray-100"><select onchange="assignScheduleTeacher('${classId}', '${key}', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-gray-200 bg-white text-[11px] font-bold outline-none focus:border-[#006233]">${options}</select></td>`;
+      }
+      const tObj = state.teachers.find(t => t.id === assignedTeacherId);
+      return `<td class="p-2 border border-gray-100 font-bold text-gray-700">${tObj ? `${escapeHtml(tObj.name)}<div class="text-[10px] text-[#006233]">${escapeHtml(tObj.subject)}</div>` : '<span class="text-gray-300">—</span>'}</td>`;
+    }).join('');
+    return `<tr><td class="p-2.5 border border-gray-100 bg-[#FAFBF9] font-extrabold text-[#004423]">${day}</td>${cells}</tr>`;
+  }).join('');
+}
+
+function assignScheduleTeacher(classId, key, teacherId) {
+  if (!canAssignSchedule()) {
+    showGlobalAlert('إسناد المعلم في الجدول متاح للمدير والمرشد/الوكيل فقط.');
+    renderScheduleMatrix();
+    return;
+  }
+  if (!state.schedules[classId]) state.schedules[classId] = {};
+  state.schedules[classId][key] = teacherId;
+  saveState();
+}
+
+function createPermissionRequest(e) {
+  e.preventDefault();
+  const studentName = (document.getElementById('permStudentName')?.value || '').trim();
+  const classId = document.getElementById('permClassSelect')?.value || (state.classes[0]?.id || '');
+  const period = document.getElementById('permPeriodSelect')?.value || '1';
+  if (!studentName || !classId) return;
+
+  const todayDay = DAYS[new Date().getDay() % DAYS.length] || 'الأحد';
+  const assignedTeacherId = state.schedules[classId]?.[`${todayDay}_${period}`] || '';
+  const teacherObj = state.teachers.find(t => t.id === assignedTeacherId);
+
+  state.permissions.unshift({
+    id: 'perm_' + Date.now(),
+    studentName,
+    classId,
+    period,
+    teacherId: assignedTeacherId,
+    teacherName: teacherObj ? teacherObj.name : 'غير محدد',
+    status: 'معلق'
+  });
+  saveState();
+  document.getElementById('permStudentName').value = '';
+  refreshAllViews();
+}
+
+function approvePermissionRequest(permId, approved) {
+  const perm = state.permissions.find(p => p.id === permId);
+  if (!perm) return;
+  perm.status = approved ? 'مقبول' : 'مرفوض';
+  if (approved) {
+    const st = state.students.find(s => s.name === perm.studentName && s.classId === perm.classId);
+    if (st) st.status = 'مستأذن';
+  }
+  saveState();
+  refreshAllViews();
+}
+
+function renderPermissionsTable() {
+  const tbody = document.getElementById('permissionsTableBody');
+  if (!tbody) return;
+  if (!state.permissions.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-gray-400">لا توجد طلبات استئذان حالياً</td></tr>`;
+    return;
+  }
+  const classMap = Object.fromEntries(state.classes.map(c => [c.id, c.label]));
+  tbody.innerHTML = state.permissions.map(p => {
+    const cls = p.status === 'مقبول' ? 'bg-emerald-100 text-[#006233]' : p.status === 'مرفوض' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800';
+    return `
+      <tr class="hover:bg-[#FAFBF9]">
+        <td class="py-2.5 px-3 font-extrabold text-gray-800">${escapeHtml(p.studentName)}</td>
+        <td class="py-2.5 px-3 text-gray-600">${escapeHtml(classMap[p.classId] || p.classId)}</td>
+        <td class="py-2.5 px-3 font-bold">الحصة ${escapeHtml(String(p.period))}</td>
+        <td class="py-2.5 px-3 text-[#004423] font-bold">${escapeHtml(p.teacherName)}</td>
+        <td class="py-2.5 px-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${cls}">${escapeHtml(p.status)}</span></td>
+        <td class="py-2.5 px-3 no-print">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="approvePermissionRequest('${p.id}', true)" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#006233] text-[11px] font-bold">قبول</button>
+            <button type="button" onclick="approvePermissionRequest('${p.id}', false)" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold">رفض</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function addNewClassItem(e) {
+  e.preventDefault();
+  const grade = document.getElementById('newClassGrade')?.value || 'أول';
+  const num = normalizeDigits(document.getElementById('newClassNumber')?.value || '');
+  if (!grade || !num) return;
+  state.classes.push({ id: `${grade}_${num}_${Date.now().toString().slice(-3)}`, grade, number: num, label: `${grade} ${num}` });
+  saveState();
+  document.getElementById('newClassNumber').value = '';
+  refreshAllViews();
+}
+
+function deleteClassItem(classId) {
+  state.classes = state.classes.filter(c => c.id !== classId);
+  delete state.schedules[classId];
+  saveState();
+  refreshAllViews();
+}
+
+function resetDefault24Classes() {
+  state.classes = buildDefault24Classes();
+  saveState();
+  refreshAllViews();
+}
+
+function renderClassesManager() {
+  const grid = document.getElementById('classesManagerGrid');
+  if (!grid) return;
+  const grades = ['أول', 'ثاني', 'ثالث'];
+  grid.innerHTML = grades.map(g => {
+    const items = state.classes.filter(c => c.grade === g);
+    return `
+      <div class="p-4 rounded-2xl border border-gray-200 bg-[#FAFBF9] space-y-2.5">
+        <div class="text-sm font-extrabold text-[#004423]">${g} (${items.length})</div>
+        <div class="space-y-1.5">
+          ${items.map(c => `
+            <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold">
+              <span>${escapeHtml(c.label)}</span>
+              <button type="button" onclick="deleteClassItem('${c.id}')" class="text-red-600 hover:underline text-[11px]">حذف</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function addTeacherByAdmin(e) {
+  e.preventDefault();
+  const name = (document.getElementById('adminTeacherName')?.value || '').trim();
+  const subject = (document.getElementById('adminTeacherSubject')?.value || '').trim();
+  if (!name || !subject) return;
+  state.teachers.push({ id: 't_' + Date.now(), name, subject, classIds: [] });
+  saveState();
+  document.getElementById('adminTeacherName').value = '';
+  document.getElementById('adminTeacherSubject').value = '';
+  refreshAllViews();
+}
+
+function renderTeachersList() {
+  const container = document.getElementById('teachersListContainer');
+  if (!container) return;
+  if (!state.teachers.length) {
+    container.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-gray-400">لا يوجد معلمون مسجلون بعد</div>`;
+    return;
+  }
+  container.innerHTML = state.teachers.map(t => `
+    <div class="p-3.5 rounded-2xl border border-gray-200 bg-[#FAFBF9]">
+      <div class="text-xs font-extrabold text-[#004423]">${escapeHtml(t.name)}</div>
+      <div class="text-[11px] text-gray-600 mt-0.5">المادة: ${escapeHtml(t.subject || 'عام')}</div>
+    </div>
+  `).join('');
+}
+
+async function updateRoleCodeHash(role, inputId) {
+  const val = normalizeDigits(document.getElementById(inputId)?.value || '');
+  if (!val) {
+    showGlobalAlert('يرجى إدخال رمز جديد أولاً.');
+    return;
+  }
+  state.codeHashes[role] = await computeHash(val);
+  saveState();
+  document.getElementById(inputId).value = '';
+  showGlobalAlert('تم تحديث وتشفير الرمز بنجاح.');
+}
+
+async function restoreDefaultRoleHashes() {
+  for (const role of Object.keys(DEFAULT_CODES)) {
+    state.codeHashes[role] = await computeHash(DEFAULT_CODES[role]);
+  }
+  saveState();
+  showGlobalAlert('تمت استعادة الرموز الافتراضية.');
+}
+
+function exportToExcel() {
+  if (!window.XLSX) return;
+  const classMap = Object.fromEntries(state.classes.map(c => [c.id, c.label]));
+  const rows = state.students.map(s => ({
+    'الاسم': s.name,
+    'الفصل': classMap[s.classId] || s.classId,
+    'رقم الجوال': s.phone || '',
+    'رقم الهوية': s.nationalId || '',
+    'الحالة الصحية': s.health || 'لا شيء',
+    'الحالة': s.status,
+    'النقاط': s.points || 0
+  }));
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'الاسم': '', 'الفصل': '', 'رقم الجوال': '', 'رقم الهوية': '', 'الحالة الصحية': '', 'الحالة': '', 'النقاط': '' }]);
+  XLSX.utils.book_append_sheet(wb, ws, 'الطلاب');
+  XLSX.writeFile(wb, 'naim_bin_masoud_students.xlsx');
+}
+
+function triggerPdfPrint(title) {
+  document.getElementById('printReportTitle').textContent = title || 'تقرير رسمي';
+  document.getElementById('printMeta').textContent = new Date().toLocaleString('ar-SA');
+  window.print();
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+let appBootstrapped = false;
+
+async function initAppFast() {
+  if (appBootstrapped) return;
+  appBootstrapped = true;
+  try {
+    loadState();
+    mountEmblems();
+    validateLoginFieldsLive();
+    await ensureDefaultHashes();
+    if (state.session && state.session.role) {
+      enterAppShell();
+    } else {
+      document.getElementById('loginScreen')?.classList.remove('hidden');
+      document.getElementById('appShell')?.classList.add('hidden');
+    }
+  } catch (_) {
+    document.getElementById('loginScreen')?.classList.remove('hidden');
+    showGlobalAlert('تم تشغيل البوابة في وضع الأمان.');
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAppFast);
+} else {
+  initAppFast();
+}
+</script>
+</body>
+</html>
